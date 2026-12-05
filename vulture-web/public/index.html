@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VULTURE — Sistema de Gestión de Vestuario Folklórico</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-name">VULTURE</div>
+          <div class="brand-sub">Vestuario Folklórico · 3FN</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <div class="nav-section" data-section="operacion">
+          <div class="nav-label">Operación</div>
+          <button class="nav-item" data-view="dashboard">
+            <span class="nav-icon">◈</span> Dashboard Financiero
+          </button>
+          <button class="nav-item" data-view="catalogo">
+            <span class="nav-icon">❖</span> Catálogo Público
+          </button>
+          <button class="nav-item" data-view="rentas">
+            <span class="nav-icon">▤</span> Rentas y Devoluciones
+          </button>
+          <button class="nav-item" data-view="pagos">
+            <span class="nav-icon">$</span> Pagos y Auditoría
+          </button>
+        </div>
+
+        <div class="nav-section" data-section="maestras">
+          <div class="nav-label">Catálogos e Inventario</div>
+          <button class="nav-item" data-view="clientes">
+            <span class="nav-icon">◎</span> Clientes
+          </button>
+          <button class="nav-item" data-view="piezas">
+            <span class="nav-icon">▣</span> Piezas Físicas
+          </button>
+          <button class="nav-item" data-view="skus">
+            <span class="nav-icon">◫</span> SKUs (Modelos)
+          </button>
+          <button class="nav-item" data-view="categorias">
+            <span class="nav-icon">≡</span> Categorías
+          </button>
+        </div>
+
+        <div class="nav-section" data-section="seguridad">
+          <div class="nav-label">Nivel Externo · DCL</div>
+          <button class="nav-item" data-view="dcl">
+            <span class="nav-icon">⛨</span> Pruebas DCL en Vivo
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-pill" id="db-status-pill">
+          <span class="status-dot" id="db-status-dot"></span>
+          <div class="db-pill-text">
+            <strong id="db-current-user">Conectando…</strong>
+            <small id="db-name-label">vulture_final · MySQL 8.0</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">VULTURE</h1>
+          <p class="page-subtitle" id="page-subtitle">Cargando sesión MySQL…</p>
+        </div>
+
+        <div class="role-switcher">
+          <label for="role-select">Perfil MySQL activo</label>
+          <div class="role-control">
+            <select id="role-select" aria-label="Perfil MySQL activo">
+              <option value="admin">Administrador (vulture_admin)</option>
+              <option value="empleado">Empleado (vulture_empleado)</option>
+              <option value="cliente">Cliente (vulture_cliente)</option>
+            </select>
+            <span class="role-badge" id="role-badge">ADMIN</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="db-error-banner" class="alert-banner hidden"></div>
+
+      <main class="content" id="view-container">
+        <div class="loading-state">Cargando datos desde MySQL…</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
